@@ -1,0 +1,53 @@
+
+
+
+ARM Macro Assembler    Page 1 
+
+
+    1 00000000                 AREA             MYCODE,CODE,READONLY
+    2 00000000                 EXPORT           __main
+    3 00000000                 ENTRY
+    4 00000000         __main
+    5 00000000 F04F 010A       MOV              R1 , #10    ;
+    6 00000004 F04F 0201       MOV              R2 , #1     ;
+    7 00000008         ;MOV R0, #5
+    8 00000008         LOOP_FACT
+    9 00000008 FB02 F201       MUL              R2, R2, R1  ;
+   10 0000000C 1E89            SUBS             R1 ,R1,#2   ;
+   11 0000000E D1FB            BNE              LOOP_FACT   ;
+   12 00000010                 END
+Command Line: --debug --xref --cpu=Cortex-M3 --apcs=interwork --depend=.\pgm4.d
+ -o.\pgm4.o -IC:\Keil\ARM\RV31\INC -IC:\Keil\ARM\CMSIS\Include -IC:\Keil\ARM\In
+c\NXP\LPC17xx --predefine="__EVAL SETA 1" --list=.\pgm4.lst pgm4.asm
+
+
+
+ARM Macro Assembler    Page 1 Alphabetic symbol ordering
+Relocatable symbols
+
+LOOP_FACT 00000008
+
+Symbol: LOOP_FACT
+   Definitions
+      At line 8 in file pgm4.asm
+   Uses
+      At line 11 in file pgm4.asm
+Comment: LOOP_FACT used once
+MYCODE 00000000
+
+Symbol: MYCODE
+   Definitions
+      At line 1 in file pgm4.asm
+   Uses
+      None
+Comment: MYCODE unused
+__main 00000000
+
+Symbol: __main
+   Definitions
+      At line 4 in file pgm4.asm
+   Uses
+      At line 2 in file pgm4.asm
+Comment: __main used once
+3 symbols
+334 symbols in table

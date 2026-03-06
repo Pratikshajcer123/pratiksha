@@ -1,0 +1,115 @@
+
+
+
+ARM Macro Assembler    Page 1 
+
+
+    1 00000000                 AREA             LARGEST,CODE,READONLY
+    2 00000000                 ENTRY
+    3 00000000                 EXPORT           __main
+    4 00000000         __main
+    5 00000000 F04F 0506       MOV              R5,#6
+    6 00000004 490E            LDR              R1,=VALUE1
+    7 00000006 F851 2B04       LDR              R2,[R1],#4
+    8 0000000A         LOOP
+    9 0000000A F851 4B04       LDR              R4,[R1],#4
+   10 0000000E 42A2            CMP              R2,R4
+   11 00000010 D800            BHI              LOOP1
+   12 00000012 4622            MOV              R2,R4
+   13 00000014         LOOP1
+   14 00000014 1E6D            SUBS             R5,R5,#1
+   15 00000016 2D00            CMP              R5,#0
+   16 00000018 D3F7            BLO              LOOP
+   17 0000001A 4C0A            LDR              R4,=RESULT
+   18 0000001C 6022            STR              R2,[R4]
+   19 0000001E BF00            NOP
+   20 00000020 BF00            NOP
+   21 00000022 BF00            NOP
+   22 00000024         ;ARRAY of 32 bit number(N=7)
+   23 00000024         VALUE1
+   24 00000024 44444444        DCD              0x44444444
+   25 00000028 22222222        DCD              0x22222222
+   26 0000002C 11111111        DCD              0x11111111
+   27 00000030 33333333        DCD              0x33333333
+   28 00000034 AAAAAAAA        DCD              0xAAAAAAAA
+   29 00000038 88888888        DCD              0x88888888
+   30 0000003C 99999999        DCD              0x99999999
+   31 00000040 00000000 
+              00000000         AREA             DATA2,DATA,READWRITE
+   32 00000000 00000000 
+                       RESULT  DCD              0x0
+   33 00000004                 END
+Command Line: --debug --xref --cpu=Cortex-M3 --apcs=interwork --depend=.\pgm6.d
+ -o.\pgm6.o -IC:\Keil\ARM\RV31\INC -IC:\Keil\ARM\CMSIS\Include -IC:\Keil\ARM\In
+c\NXP\LPC17xx --predefine="__EVAL SETA 1" --list=.\pgm6.lst pgm6.asm
+
+
+
+ARM Macro Assembler    Page 1 Alphabetic symbol ordering
+Relocatable symbols
+
+LARGEST 00000000
+
+Symbol: LARGEST
+   Definitions
+      At line 1 in file pgm6.asm
+   Uses
+      None
+Comment: LARGEST unused
+LOOP 0000000A
+
+Symbol: LOOP
+   Definitions
+      At line 8 in file pgm6.asm
+   Uses
+      At line 16 in file pgm6.asm
+Comment: LOOP used once
+LOOP1 00000014
+
+Symbol: LOOP1
+   Definitions
+      At line 13 in file pgm6.asm
+   Uses
+      At line 11 in file pgm6.asm
+Comment: LOOP1 used once
+VALUE1 00000024
+
+Symbol: VALUE1
+   Definitions
+      At line 23 in file pgm6.asm
+   Uses
+      At line 6 in file pgm6.asm
+Comment: VALUE1 used once
+__main 00000000
+
+Symbol: __main
+   Definitions
+      At line 4 in file pgm6.asm
+   Uses
+      At line 3 in file pgm6.asm
+Comment: __main used once
+5 symbols
+
+
+
+ARM Macro Assembler    Page 1 Alphabetic symbol ordering
+Relocatable symbols
+
+DATA2 00000000
+
+Symbol: DATA2
+   Definitions
+      At line 31 in file pgm6.asm
+   Uses
+      None
+Comment: DATA2 unused
+RESULT 00000000
+
+Symbol: RESULT
+   Definitions
+      At line 32 in file pgm6.asm
+   Uses
+      At line 17 in file pgm6.asm
+Comment: RESULT used once
+2 symbols
+340 symbols in table

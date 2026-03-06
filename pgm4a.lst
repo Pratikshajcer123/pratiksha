@@ -1,0 +1,108 @@
+
+
+
+ARM Macro Assembler    Page 1 
+
+
+    1 00000000                 AREA             ARRAY_SUM,CODE,READONLY
+    2 00000000                 ENTRY
+    3 00000000                 EXPORT           __main
+    4 00000000         __main
+    5 00000000 F04F 000A       MOV              R0,#10
+    6 00000004 4905            LDR              R1, =ARRAY_VALUES
+    7 00000006 4A06            LDR              R2, =RESULT
+    8 00000008         
+    9 00000008 F04F 0300       MOV              R3,#0
+   10 0000000C         LOOP
+   11 0000000C F831 4B02       LDRH             R4,[R1],#2
+   12 00000010         
+   13 00000010 4423            ADD              R3,R3,R4
+   14 00000012         ;ADD R5, #0X0fff
+   15 00000012         ;ADD R6 ,#0X0fff 
+   16 00000012         
+   17 00000012 1E40            SUBS             R0,R0,#1
+   18 00000014 D1FA            BNE              LOOP
+   19 00000016         
+   20 00000016         
+   21 00000016         ;STOP
+   22 00000016 6013            STR              R3,[R2]
+   23 00000018         ; NOP
+   24 00000018         
+   25 00000018 AA AA 22 
+              22       ARRAY_VALUES
+                               DCW              0xAAAA,0x2222 ;0x3333, 0x4444, 
+                                                            0x5555,0x6666,0x777
+                                                            7,0x8888,0x9999,0x1
+                                                            111
+   26 0000001C         
+   27 0000001C 00000000 
+              00000000         AREA             DATA_SECTION, DATA, READWRITE
+   28 00000000 00000000 
+                       RESULT  DCD              0x0
+   29 00000004                 END
+Command Line: --debug --xref --cpu=Cortex-M3 --apcs=interwork --depend=.\pgm4a.
+d -o.\pgm4a.o -IC:\Keil\ARM\RV31\INC -IC:\Keil\ARM\CMSIS\Include -IC:\Keil\ARM\
+Inc\NXP\LPC17xx --predefine="__EVAL SETA 1" --list=.\pgm4a.lst pgm4a.asm
+
+
+
+ARM Macro Assembler    Page 1 Alphabetic symbol ordering
+Relocatable symbols
+
+ARRAY_SUM 00000000
+
+Symbol: ARRAY_SUM
+   Definitions
+      At line 1 in file pgm4a.asm
+   Uses
+      None
+Comment: ARRAY_SUM unused
+ARRAY_VALUES 00000018
+
+Symbol: ARRAY_VALUES
+   Definitions
+      At line 25 in file pgm4a.asm
+   Uses
+      At line 6 in file pgm4a.asm
+Comment: ARRAY_VALUES used once
+LOOP 0000000C
+
+Symbol: LOOP
+   Definitions
+      At line 10 in file pgm4a.asm
+   Uses
+      At line 18 in file pgm4a.asm
+Comment: LOOP used once
+__main 00000000
+
+Symbol: __main
+   Definitions
+      At line 4 in file pgm4a.asm
+   Uses
+      At line 3 in file pgm4a.asm
+Comment: __main used once
+4 symbols
+
+
+
+ARM Macro Assembler    Page 1 Alphabetic symbol ordering
+Relocatable symbols
+
+DATA_SECTION 00000000
+
+Symbol: DATA_SECTION
+   Definitions
+      At line 27 in file pgm4a.asm
+   Uses
+      None
+Comment: DATA_SECTION unused
+RESULT 00000000
+
+Symbol: RESULT
+   Definitions
+      At line 28 in file pgm4a.asm
+   Uses
+      At line 7 in file pgm4a.asm
+Comment: RESULT used once
+2 symbols
+339 symbols in table

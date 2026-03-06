@@ -1,0 +1,93 @@
+
+
+
+ARM Macro Assembler    Page 1 
+
+
+    1 00000000                 AREA             SQUARE, CODE, READONLY
+    2 00000000                 ENTRY
+    3 00000000                 EXPORT           __main
+    4 00000000         __main
+    5 00000000 4809            LDR              R0,=TABLE1
+    6 00000002 F04F 0109       LDR              R1,=9
+    7 00000006 EA4F 0141       MOV              R1,R1,LSL #1
+    8 0000000A 4408            ADD              R0,R0,R1
+    9 0000000C 6803            LDR              R3,[R0]
+   10 0000000E 4C07            LDR              R4,=square
+   11 00000010 8023            STRH             R3,[R4]
+   12 00000012         ;NOP
+   13 00000012         TABLE1
+   14 00000012 00 00           DCW              0x0000
+   15 00000014 01 00           DCW              0x0001
+   16 00000016 04 00           DCW              0x0004
+   17 00000018 09 00           DCW              0x0009
+   18 0000001A 10 00           DCW              0x0010
+   19 0000001C 19 00           DCW              0x0019
+   20 0000001E 24 00           DCW              0x0024
+   21 00000020 31 00           DCW              0x0031
+   22 00000022 40 00           DCW              0x0040
+   23 00000024 51 00           DCW              0x0051
+   24 00000026 64 00           DCW              0x0064
+   25 00000028 00000000 
+              00000000         AREA             DATA__SECTION,DATA,READWRITE
+   26 00000000         square
+   27 00000000 00 00           DCW              0x0
+   28 00000002                 END
+Command Line: --debug --xref --cpu=Cortex-M3 --apcs=interwork --depend=.\pgm5.d
+ -o.\pgm5.o -IC:\Keil\ARM\RV31\INC -IC:\Keil\ARM\CMSIS\Include -IC:\Keil\ARM\In
+c\NXP\LPC17xx --predefine="__EVAL SETA 1" --list=.\pgm5.lst pgm5.asm
+
+
+
+ARM Macro Assembler    Page 1 Alphabetic symbol ordering
+Relocatable symbols
+
+SQUARE 00000000
+
+Symbol: SQUARE
+   Definitions
+      At line 1 in file pgm5.asm
+   Uses
+      None
+Comment: SQUARE unused
+TABLE1 00000012
+
+Symbol: TABLE1
+   Definitions
+      At line 13 in file pgm5.asm
+   Uses
+      At line 5 in file pgm5.asm
+Comment: TABLE1 used once
+__main 00000000
+
+Symbol: __main
+   Definitions
+      At line 4 in file pgm5.asm
+   Uses
+      At line 3 in file pgm5.asm
+Comment: __main used once
+3 symbols
+
+
+
+ARM Macro Assembler    Page 1 Alphabetic symbol ordering
+Relocatable symbols
+
+DATA__SECTION 00000000
+
+Symbol: DATA__SECTION
+   Definitions
+      At line 25 in file pgm5.asm
+   Uses
+      None
+Comment: DATA__SECTION unused
+square 00000000
+
+Symbol: square
+   Definitions
+      At line 26 in file pgm5.asm
+   Uses
+      At line 10 in file pgm5.asm
+Comment: square used once
+2 symbols
+338 symbols in table

@@ -1,0 +1,16 @@
+    AREA MYCODE,CODE,READONLY
+    EXPORT __main
+    ENTRY
+__main
+    MOV R1,#10;
+	MOV R2,#0;
+	MOV R3,#1;
+LOOP_ADD
+    ADD R2,R2,R3;
+	ADD R3,R3,#1;
+	SUBS R1,R1,#1;
+	BNE LOOP_ADD;
+STOP
+    B STOP;
+	END
+	

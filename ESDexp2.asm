@@ -1,0 +1,10 @@
+	AREA MYCODE,CODE,READONLY
+	EXPORT__main
+	ENTRY
+__main
+	LDR R0,=0Xffff;
+	LDR R1,=0Xffff;
+	MUL R2,R0,R1;
+;STOP
+	;B STOP;
+	END

@@ -1,0 +1,8 @@
+ARM Linker, 5.03 [Build 76] [MDK-ARM Lite]
+
+==============================================================================
+
+Section Cross References
+
+    pgm6.o(LARGEST) refers to pgm6.o(DATA2) for RESULT
+

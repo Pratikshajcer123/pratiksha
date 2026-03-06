@@ -1,0 +1,10 @@
+	AREA MYCODE,CODE,READONLY
+	EXPORT __main
+	ENTRY
+__main
+	LDR R0,=0Xffffffff;
+	LDR R1,=0Xffffffff;
+	ADD R2,R0,R1;
+;STOP
+	;B STOP;
+	END
